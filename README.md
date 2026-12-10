@@ -29,6 +29,14 @@ USER_ID=1000
 GROUP_ID=1000
 ```
 
+### Development 
+Requirements: Docker (+compose) and [Pyenv](https://github.com/pyenv/pyenv).
+
+For development, you can install all dependencies using: 
+```commandline
+make install
+```
+
 ### Run development
 _Note: Port 8080_
 ```

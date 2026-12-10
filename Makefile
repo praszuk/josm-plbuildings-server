@@ -1,17 +1,15 @@
 .PHONY: install format format-check lint lint-check dprod-run drun clean dclean compile-deps upgrade-deps
 
 SHELL := /bin/bash
-VENV=.venv
-PYTHON=$(VENV)/bin/python
-PROJECT_DIR=$(shell pwd)
+VENV=josm-plbuildings-server-venv
 APP_DIR=backend
+PYTHON=python
 
 
 install:
-	virtualenv -p python3 $(VENV)
-	source $(VENV)/bin/activate
-	$(PYTHON) -m pip install -r requirements/requirements-dev.txt
-	$(PYTHON) -m pip install -r requirements/requirements.txt
+	pyenv virtualenv -f 3.11 $(VENV)
+	pyenv local $(VENV)
+	$(PYTHON) -m pip install -r requirements/requirements.txt -r requirements/requirements-dev.txt
 	if [ -d ".git" ]; then $(PYTHON) -m pre_commit install; fi
 
 format:
@@ -38,11 +36,13 @@ dclean:
 
 clean: dclean
 	if [ -d ".git" ]; then $(PYTHON) -m pre_commit uninstall; fi
-	rm -rf  __pycache__ $(VENV)
+	rm -rf  __pycache__
+	pyenv virtualenv-delete $(VENV)
+
 
 compile-deps:
-	pip-compile-multi --no-upgrade -d requirements/
+	pyenv exec pip-compile-multi --no-upgrade -d requirements/
 
 upgrade-deps:
 	for filename in requirements/*.in; do pur -r $$filename; done
-	pip-compile-multi -d requirements/
+	pyenv exec pip-compile-multi -d requirements/
