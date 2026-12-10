@@ -20,8 +20,8 @@ RUN pip install -r requirements.txt --quiet
 COPY backend/ $APP_DIR/backend/
 
 # Copy entrypoint
-COPY docker-entrypoint.sh $APP_DIR
+COPY docker/docker-entrypoint.sh $APP_DIR
+
 USER app
 
 EXPOSE 8000
-ENTRYPOINT ["./docker-entrypoint.sh"]

@@ -17,10 +17,11 @@ services:
         restart: always
         build:
             context: .
-            dockerfile: Dockerfile.dev
+            dockerfile: docker/Dockerfile.dev
             args:
                 USER_ID: ${USER_ID:-1000}
                 GROUP_ID: ${GROUP_ID:-1000}
+        command: ./docker-entrypoint.sh
         env_file:
             - .env
         volumes:
@@ -28,7 +29,6 @@ services:
             - ./migrations:/app/migrations
             - ./alembic.ini:/app/alembic.ini
             - ${LOGS_DIR:-./.logs}:/app/.logs/
-        command: ./docker-entrypoint.sh
         networks:
             - dev-net
         ports:
