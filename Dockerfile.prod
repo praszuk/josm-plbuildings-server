@@ -19,10 +19,6 @@ RUN pip install -r requirements.txt --quiet
 # Copy project
 COPY backend/ $APP_DIR/backend/
 
-# Copy migration files (alembic)
-COPY migrations/ $APP_DIR/migrations/
-COPY alembic.ini $APP_DIR/.
-
 # Copy entrypoint
 COPY docker-entrypoint.sh $APP_DIR
 USER app
