@@ -1,0 +1,26 @@
+name: Quality Assurance
+
+on: [push, pull_request]
+
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements/requirements-dev.txt
+
+      - name: Quality check – format
+        if: success() || failure()
+        run: python3 -m ruff format --diff .
+
+      - name: Quality check – lint
+        if: success() || failure()
+        run: python3 -m ruff check --diff .
