@@ -2,7 +2,7 @@
 
 # Try to apply database migrations
 echo "Apply database migrations"
-until alembic upgrade head ; do
+until alembic -c backend/alembic.ini upgrade head ; do
     sleep 3
     echo "Waiting for database...Retry!";
 done

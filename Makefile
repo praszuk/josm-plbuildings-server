@@ -9,7 +9,7 @@ PYTHON=python
 install:
 	pyenv virtualenv -f 3.11 $(VENV)
 	pyenv local $(VENV)
-	$(PYTHON) -m pip install -r requirements/requirements.txt -r requirements/requirements-dev.txt
+	$(PYTHON) -m pip install -r $(APP_DIR)/requirements/requirements.txt -r $(APP_DIR)/requirements/requirements-dev.txt
 	if [ -d ".git" ]; then $(PYTHON) -m pre_commit install; fi
 
 format:
@@ -41,8 +41,8 @@ clean: dclean
 
 
 compile-deps:
-	pyenv exec pip-compile-multi --no-upgrade -d requirements/
+	pyenv exec pip-compile-multi --no-upgrade -d $(APP_DIR)/requirements/
 
 upgrade-deps:
-	for filename in requirements/*.in; do pur -r $$filename; done
-	pyenv exec pip-compile-multi -d requirements/
+	for filename in $(APP_DIR)/requirements/*.in; do pur -r $$filename; done
+	pyenv exec pip-compile-multi -d $(APP_DIR)/requirements/

@@ -19,18 +19,18 @@ services:
             - .env
         build:
             context: .
-            dockerfile: Dockerfile.prod
+            dockerfile: docker/Dockerfile.prod
             args:
                 USER_ID: ${USER_ID:-1000}
                 GROUP_ID: ${GROUP_ID:-1000}
+        command: ./docker-entrypoint.sh
         volumes:
             - ${LOGS_DIR:-./.logs}:/app/.logs/
-        command: ./docker-entrypoint.sh
         networks:
             - prod-net
         environment:
             DEV: 0
         ports:
-            - 80:8000
+            - "80:8000"
 networks:
     prod-net:

@@ -13,19 +13,15 @@ RUN groupadd -g "$GROUP_ID" app && useradd -u "$USER_ID" -r -g "$GROUP_ID" -s /s
 WORKDIR $APP_DIR
 
 # Install dependencies
-COPY requirements/requirements.txt $APP_DIR
+COPY backend/requirements/requirements.txt $APP_DIR
 RUN pip install -r requirements.txt --quiet
 
 # Copy project
 COPY backend/ $APP_DIR/backend/
 
-# Copy migration files (alembic)
-COPY migrations/ $APP_DIR/migrations/
-COPY alembic.ini $APP_DIR/.
-
 # Copy entrypoint
-COPY docker-entrypoint.sh $APP_DIR
+COPY docker/docker-entrypoint.sh $APP_DIR
+
 USER app
 
 EXPOSE 8000
-ENTRYPOINT ["./docker-entrypoint.sh"]
