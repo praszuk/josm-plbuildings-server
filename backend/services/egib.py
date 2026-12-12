@@ -1,7 +1,7 @@
 from json import JSONDecodeError
 from logging import getLogger
 
-from httpx import HTTPError
+from httpx2 import HTTPError
 
 from backend.api.v2.deps import BuildingAtParams
 from backend.core.config import settings

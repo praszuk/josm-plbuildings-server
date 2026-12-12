@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from sqlalchemy.orm import Session
 
 from backend.api.v2.deps import BuildingAtParams
