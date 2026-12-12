@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Response
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from sqlalchemy.orm import Session
 
 from backend.api.deps import get_db

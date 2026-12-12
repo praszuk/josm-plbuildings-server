@@ -1,7 +1,7 @@
 import asyncio
 from datetime import UTC, datetime
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 
 from backend.api.v2.deps import BuildingAtParams
 from backend.crud.buildings_log import create_buildings_log
