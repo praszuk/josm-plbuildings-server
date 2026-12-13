@@ -26,8 +26,6 @@ services:
             - .env
         volumes:
             - ./backend:/app/backend
-            - ./migrations:/app/migrations
-            - ./alembic.ini:/app/alembic.ini
             - ${LOGS_DIR:-./.logs}:/app/.logs/
         networks:
             - dev-net
